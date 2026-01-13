@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lì Xì Năm Mới</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body{
+    background:radial-gradient(circle at top,#ff5a5a,#b80000);
+    min-height:100vh;
+    overflow:hidden;
+    color:#fff;
+}
+
+/* Header */
+.header{
+    text-align:center;
+    font-size:28px;
+    font-weight:900;
+    padding:15px;
+    white-space:nowrap;
+}
+
+/* Envelopes */
+.envelopes{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    display:flex;
+    gap:14px;
+}
+
+.envelope{
+    width:72px;
+    height:104px;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.envelope-inner{
+    width:100%;
+    height:100%;
+    position:relative;
+    transform-style:preserve-3d;
+    transition:transform .85s cubic-bezier(.4,1.8,.3,1);
+}
+
+.envelope.open .envelope-inner{
+    transform:rotateY(180deg);
+}
+
+/* ===== FACE ===== */
+.face{
+    position:absolute;
+    width:100%;
+    height:100%;
+    border-radius:12px;
+    backface-visibility:hidden;
+    overflow:hidden;
+}
+
+/* FRONT */
+.front{
+    background:
+        radial-gradient(circle at 30% 25%,rgba(255,215,0,.35),transparent 60%),
+        linear-gradient(145deg,#ff1c1c,#b00000);
+    box-shadow:
+        inset 0 0 0 2px rgba(255,215,0,.6),
+        0 8px 14px rgba(0,0,0,.35);
+}
+
+/* Nắp */
+.front::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:40%;
+    background:
+        linear-gradient(145deg,#ffd700,#ffb700);
+    border-bottom:2px solid rgba(255,255,255,.4);
+}
+
+/* Hoa văn */
+.front::after{
+    content:"福";
+    position:absolute;
+    bottom:12px;
+    left:50%;
+    transform:translateX(-50%);
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:
+        radial-gradient(circle,#fff4c2,#ffd700);
+    color:#b80000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:20px;
+    box-shadow:0 0 8px rgba(255,215,0,.9);
+}
+
+/* BACK */
+.back{
+    background:
+        repeating-linear-gradient(
+            45deg,
+            #a00000,
+            #a00000 6px,
+            #b00000 6px,
+            #b00000 12px
+        );
+    transform:rotateY(180deg);
+}
+
+/* Money */
+.money{
+    position:fixed;
+    top:55%;
+    left:50%;
+    transform:translate(-50%,60%);
+    background:linear-gradient(145deg,#fff4c2,#ffd700);
+    color:#b80000;
+    padding:16px 34px;
+    border-radius:16px;
+    font-size:30px;
+    font-weight:900;
+    animation:moneyUp .7s ease forwards;
+    z-index:10;
+    box-shadow:0 8px 20px rgba(0,0,0,.4);
+}
+
+@keyframes moneyUp{
+    to{transform:translate(-50%,-50%);}
+}
+
+/* Message */
+.message{
+    position:fixed;
+    top:66%;
+    left:50%;
+    transform:translateX(-50%);
+    font-size:20px;
+    text-align:center;
+    animation:fade .8s ease forwards;
+}
+
+@keyframes fade{
+    from{opacity:0;}
+    to{opacity:1;}
+}
+
+/* Receive */
+.receive{
+    position:fixed;
+    bottom:18px;
+    left:50%;
+    transform:translateX(-50%);
+}
+
+.receive a{
+    background:linear-gradient(145deg,#ffd700,#ffb700);
+    color:#b80000;
+    padding:14px 36px;
+    border-radius:30px;
+    font-weight:900;
+    text-decoration:none;
+    box-shadow:0 6px 14px rgba(0,0,0,.35);
+}
+
+/* Music */
+.music-btn{
+    position:fixed;
+    bottom:18px;
+    left:18px;
+    background:linear-gradient(145deg,#ffd700,#ffb700);
+    color:#b80000;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:20px;
+}
+
+.locked{
+    opacity:.35;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">🎉 CHÚC MỪNG NĂM MỚI 🎉</div>
+
+<div class="envelopes">
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="envelope-inner">
+            <div class="face front"></div>
+            <div class="face back"></div>
+        </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="envelope-inner">
+            <div class="face front"></div>
+            <div class="face back"></div>
+        </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="envelope-inner">
+            <div class="face front"></div>
+            <div class="face back"></div>
+        </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="envelope-inner">
+            <div class="face front"></div>
+            <div class="face back"></div>
+        </div>
+    </div>
+    <div class="envelope" onclick="openEnvelope(this)">
+        <div class="envelope-inner">
+            <div class="face front"></div>
+            <div class="face back"></div>
+        </div>
+    </div>
+</div>
+
+<div id="result"></div>
+
+<div class="receive">
+    <a href="https://www.facebook.com/VTN.2K4">🎁 Nhận lì xì</a>
+</div>
+
+<div class="music-btn">🎵</div>
+
+<audio id="music" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+const values=["10.000đ","20.000đ","50.000đ","100.000đ","200.000đ"];
+let opened=false;
+const music=document.getElementById("music");
+
+function openEnvelope(el){
+    if(opened) return;
+    opened=true;
+
+    music.play().catch(()=>{});
+    el.classList.add("open");
+
+    document.querySelectorAll(".envelope").forEach(e=>{
+        if(e!==el) e.classList.add("locked");
+    });
+
+    const money=values[Math.floor(Math.random()*values.length)];
+    setTimeout(()=>{
+        document.getElementById("result").innerHTML=`
+            <div class="money">${money}</div>
+            <div class="message">
+                🎊 Chúc mừng bạn 🎊<br>
+                Chúc bạn năm mới vui vẻ
+            </div>`;
+    },500);
+}
+</script>
+
+</body>
+</html>
